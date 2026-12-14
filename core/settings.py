@@ -83,7 +83,13 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Configuración de Base de Datos (PostgreSQL si está configurado en .env, SQLite como respaldo local)
 DB_NAME = os.environ.get('DB_NAME')
 
-if DB_NAME:
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
+if DATABASE_URL:
+    DATABASES = {
+        'default': env.db('DATABASE_URL')
+    }
+elif DB_NAME:
     DATABASES = {
         'default': {
             'ENGINE': os.environ.get('DB_ENGINE', 'django.db.backends.postgresql'),
